@@ -13,6 +13,7 @@ export function SettingsPage() {
     concurrency: 2,
     timeoutSec: 120,
     skipSlashed: true,
+    darkMode: false,
   });
   const [showKey, setShowKey] = useState(false);
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
@@ -171,9 +172,40 @@ export function SettingsPage() {
         )}
       </section>
 
-      {/* 刷题偏好 */}
-      <section className="rounded-2xl border border-paper-200 bg-paper-50 p-4 shadow-card">
+      {/* 外观与刷题偏好 */}
+      <section className="space-y-4 rounded-2xl border border-paper-200 bg-paper-50 p-4 shadow-card">
         <div className="flex items-center justify-between gap-3">
+          <div>
+            <div className="text-sm font-semibold text-ink-900">深色模式</div>
+            <div className="mt-0.5 text-xs text-ink-500">
+              夜间刷题更护眼，立即生效并自动记住
+            </div>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={Boolean(form.darkMode)}
+            data-tip="切换浅色护眼 / 深色夜间模式"
+            onClick={async () => {
+              const nextDark = !form.darkMode;
+              const next = { ...form, darkMode: nextDark };
+              setForm(next);
+              document.documentElement.classList.toggle('dark', nextDark);
+              await saveSettings(next);
+            }}
+            className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${
+              form.darkMode ? 'bg-brand-500' : 'bg-paper-300'
+            }`}
+          >
+            <span
+              className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-transform ${
+                form.darkMode ? 'left-6' : 'left-1'
+              }`}
+            />
+          </button>
+        </div>
+
+        <div className="border-t border-paper-200 pt-4 flex items-center justify-between gap-3">
           <div>
             <div className="text-sm font-semibold text-ink-900">常规刷题自动跳过已斩题目</div>
             <div className="mt-0.5 text-xs text-ink-500">
@@ -184,6 +216,7 @@ export function SettingsPage() {
             type="button"
             role="switch"
             aria-checked={form.skipSlashed}
+            data-tip="开启后常规刷题自动跳过已斩掉的题"
             onClick={async () => {
               const next = { ...form, skipSlashed: !form.skipSlashed };
               setForm(next);

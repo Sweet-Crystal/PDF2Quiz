@@ -165,6 +165,7 @@ export function QuestionCard({
                   ? 'border-amber-400 bg-amber-50 text-amber-700'
                   : 'border-paper-300 bg-paper-50 text-ink-700 active:bg-paper-200'
               }`}
+              data-tip={isFavorite ? '取消收藏本题' : '收藏本题，方便之后在分类中查看'}
               title={isFavorite ? '取消收藏' : '收藏'}
             >
               <Star className={`h-3.5 w-3.5 ${isFavorite ? 'fill-amber-400 text-amber-500' : ''}`} />
@@ -179,6 +180,7 @@ export function QuestionCard({
                 ? 'border-brand-500 bg-brand-500 text-white'
                 : 'border-paper-300 bg-paper-50 text-ink-700 active:bg-paper-200'
             }`}
+            data-tip={isSlashed ? '取消斩题，恢复到正常刷题列表' : '标记为已掌握（斩题），常规刷题可自动跳过'}
           >
             <BookmarkCheck className="h-3.5 w-3.5" />
             {isSlashed ? '已斩' : '斩题'}

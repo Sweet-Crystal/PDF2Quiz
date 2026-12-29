@@ -135,6 +135,7 @@ export interface AppSettings {
   concurrency: number; // 1..3
   timeoutSec: number; // default 120
   skipSlashed: boolean;
+  darkMode?: boolean;
 }
 
 /** 用于搜索、错题本、已斩列表等场景的扁平小题视图 */

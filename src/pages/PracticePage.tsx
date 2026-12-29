@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ChevronLeft, ChevronRight, Grid2X2, X } from 'lucide-react';
 import { db, getSettings } from '../db';
 import type { AnswerRecord, QuestionBank, QuestionItem, StoredQuestion } from '../types';
@@ -41,6 +41,35 @@ export function PracticePage({
   const [sheetOpen, setSheetOpen] = useState(false);
   const [pdfPage, setPdfPage] = useState<number | null>(null);
   const [hasPdf, setHasPdf] = useState(false);
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  const goPrevQuestion = () => {
+    if (currentIdx <= 0) return;
+    setCurrentIdx((i) => Math.max(0, i - 1));
+    setSubIdx(0);
+  };
+
+  const goNextQuestion = () => {
+    if (currentIdx >= items.length - 1) return;
+    setCurrentIdx((i) => Math.min(items.length - 1, i + 1));
+    setSubIdx(0);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length !== 1) return;
+    swipeStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (!swipeStartRef.current) return;
+    const dx = e.changedTouches[0].clientX - swipeStartRef.current.x;
+    const dy = e.changedTouches[0].clientY - swipeStartRef.current.y;
+    swipeStartRef.current = null;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) goNextQuestion();
+      else goPrevQuestion();
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -334,9 +363,15 @@ export function PracticePage({
             onToggleSlash={(qId) => handleToggleSlash(currentItem.id, qId)}
             onToggleFavorite={(qId) => handleToggleFavorite(currentItem.id, qId)}
             onOpenPdf={hasPdf ? (p) => setPdfPage(p) : undefined}
+            onPrevGroup={goPrevQuestion}
+            onNextGroup={goNextQuestion}
           />
         ) : (
-          <div className="soft-scroll h-full overflow-y-auto px-4 py-4">
+          <div
+            className="soft-scroll h-full overflow-y-auto px-4 py-4"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
             <div className="mx-auto max-w-2xl pb-8">
               <QuestionCard
                 bankId={bankId}
@@ -351,6 +386,9 @@ export function PracticePage({
                 onToggleFavorite={() => handleToggleFavorite(currentItem.id, currentItem.id)}
                 onOpenPdf={hasPdf ? (p) => setPdfPage(p) : undefined}
               />
+              <p className="mt-5 text-center text-[11px] text-ink-400">
+                提示：左右滑动可切换上一题 / 下一题，长按任意按钮可查看功能说明
+              </p>
             </div>
           </div>
         )}

@@ -158,7 +158,7 @@ export function BankOverviewPage({
         <h1 className="mx-2 truncate text-[17px] font-bold text-ink-900">
           {bank?.name || '题库'}
         </h1>
-        <div className="flex items-center gap-0.5">
+        <div className="flex shrink-0 items-center gap-1.5">
           <input
             ref={appendInputRef}
             type="file"
@@ -169,20 +169,24 @@ export function BankOverviewPage({
           <button
             type="button"
             onClick={() => appendInputRef.current?.click()}
-            className="rounded-full p-1.5 text-ink-900 active:bg-paper-200"
-            aria-label="追加 Word 或 PDF 题目"
+            className="inline-flex items-center gap-1 rounded-full border border-paper-300 bg-paper-100 px-2.5 py-1 text-[11px] font-medium text-ink-700 active:bg-paper-200"
+            aria-label="追加 Word 或 PDF 题目到本题库"
+            data-tip="从 Word 或 PDF 导入新题目追加到当前题库（自动去重）"
             title="追加 Word/PDF 题目到本题库"
           >
-            <FilePlus2 className="h-5 w-5" />
+            <FilePlus2 className="h-3.5 w-3.5 text-brand-600" />
+            <span>追加</span>
           </button>
           <button
             type="button"
             onClick={handleReset}
-            className="rounded-full p-1.5 text-ink-900 active:bg-paper-200"
-            aria-label="重置进度"
+            className="inline-flex items-center gap-1 rounded-full border border-paper-300 bg-paper-100 px-2.5 py-1 text-[11px] font-medium text-ink-700 active:bg-paper-200"
+            aria-label="重置本题库作答记录"
+            data-tip="清空本题库的作答记录和进度，保留题目与已斩状态"
             title="重置作答进度"
           >
-            <RotateCcw className="h-5 w-5" />
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span>重置</span>
           </button>
         </div>
       </header>

@@ -64,6 +64,7 @@ export async function getSettings(): Promise<AppSettings> {
       concurrency: Math.min(3, Math.max(1, existing.concurrency || 2)),
       timeoutSec: existing.timeoutSec || 120,
       skipSlashed: existing.skipSlashed ?? true,
+      darkMode: existing.darkMode ?? false,
     };
   }
   const initial: AppSettings = {
@@ -74,6 +75,7 @@ export async function getSettings(): Promise<AppSettings> {
     concurrency: 2,
     timeoutSec: 120,
     skipSlashed: true,
+    darkMode: false,
   };
   await db.settings.put(initial);
   return initial;

@@ -459,6 +459,7 @@ export function HomePage({ onNavigate, onRefreshCounts }: HomePageProps) {
                         appendInputRef.current?.click();
                       }}
                       className="rounded-xl border border-paper-300 bg-paper-50 p-2 text-ink-500 hover:bg-brand-50 hover:text-brand-700"
+                      data-tip="追加 Word 或 PDF 题目到此题库（自动去重）"
                       title="追加 Word/PDF 题目到此题库"
                     >
                       <FilePlus2 className="h-4 w-4" />
@@ -469,6 +470,7 @@ export function HomePage({ onNavigate, onRefreshCounts }: HomePageProps) {
                         type="button"
                         onClick={() => handleRestart(bank)}
                         className="rounded-xl border border-paper-300 bg-paper-50 p-2 text-ink-500 hover:bg-paper-200 hover:text-ink-900"
+                        data-tip="清空本题库作答记录并重新开始"
                         title="重新开始"
                       >
                         <RotateCcw className="h-4 w-4" />
@@ -479,6 +481,7 @@ export function HomePage({ onNavigate, onRefreshCounts }: HomePageProps) {
                       type="button"
                       onClick={() => handleDelete(bank)}
                       className="rounded-xl border border-paper-300 bg-paper-50 p-2 text-ink-500 hover:bg-rose-50 hover:text-rose-600"
+                      data-tip="永久删除该题库及其作答记录"
                       title="删除题库"
                     >
                       <Trash2 className="h-4 w-4" />

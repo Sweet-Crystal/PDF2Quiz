@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import { db } from './db';
+import { db, getSettings } from './db';
 import type { AppRoute } from './types';
 import { BottomNav } from './components/BottomNav';
+import { LongPressTooltip } from './components/LongPressTooltip';
 import { HomePage } from './pages/HomePage';
 import { WrongBookPage } from './pages/WrongBookPage';
 import { SlashedPage } from './pages/SlashedPage';
@@ -26,6 +27,9 @@ export default function App() {
 
   useEffect(() => {
     refreshCounts();
+    getSettings().then((s) => {
+      document.documentElement.classList.toggle('dark', Boolean(s.darkMode));
+    });
   }, [refreshCounts]);
 
   const navigate = useCallback((next: AppRoute) => {
@@ -46,36 +50,45 @@ export default function App() {
 
   if (current.name === 'practice') {
     return (
-      <PracticePage
-        bankId={current.bankId}
-        mode={current.mode}
-        studyMode={current.studyMode}
-        initialParentId={current.initialParentId}
-        initialSubIndex={current.initialSubIndex}
-        wrongOnly={current.wrongOnly}
-        filterQuestionIds={current.filterQuestionIds}
-        onBack={goBack}
-        onRefreshCounts={refreshCounts}
-      />
+      <>
+        <PracticePage
+          bankId={current.bankId}
+          mode={current.mode}
+          studyMode={current.studyMode}
+          initialParentId={current.initialParentId}
+          initialSubIndex={current.initialSubIndex}
+          wrongOnly={current.wrongOnly}
+          filterQuestionIds={current.filterQuestionIds}
+          onBack={goBack}
+          onRefreshCounts={refreshCounts}
+        />
+        <LongPressTooltip />
+      </>
     );
   }
 
   if (current.name === 'bank_overview') {
     return (
-      <BankOverviewPage
-        bankId={current.bankId}
-        onNavigate={navigate}
-        onBack={goBack}
-        onRefreshCounts={refreshCounts}
-      />
+      <>
+        <BankOverviewPage
+          bankId={current.bankId}
+          onNavigate={navigate}
+          onBack={goBack}
+          onRefreshCounts={refreshCounts}
+        />
+        <LongPressTooltip />
+      </>
     );
   }
 
   if (current.name === 'import') {
     return (
-      <div className="soft-scroll h-full overflow-y-auto bg-paper-100">
-        <ImportPage bankId={current.bankId} onNavigate={navigate} />
-      </div>
+      <>
+        <div className="soft-scroll h-full overflow-y-auto bg-paper-100">
+          <ImportPage bankId={current.bankId} onNavigate={navigate} />
+        </div>
+        <LongPressTooltip />
+      </>
     );
   }
 
@@ -103,6 +116,7 @@ export default function App() {
           onNavigate={navigate}
         />
       )}
+      <LongPressTooltip />
     </div>
   );
 }

@@ -23,6 +23,8 @@ interface CaseGroupViewProps {
   onToggleSlash: (questionId: string) => void;
   onToggleFavorite?: (questionId: string) => void;
   onOpenPdf?: (page: number) => void;
+  onPrevGroup?: () => void;
+  onNextGroup?: () => void;
 }
 
 export function CaseGroupView({
@@ -38,6 +40,8 @@ export function CaseGroupView({
   onToggleSlash,
   onToggleFavorite,
   onOpenPdf,
+  onPrevGroup,
+  onNextGroup,
 }: CaseGroupViewProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [stemHeightPct, setStemHeightPct] = useState(38); // 上半屏占可视高度百分比
@@ -66,11 +70,13 @@ export function CaseGroupView({
     touchStartX.current = null;
     touchStartY.current = null;
 
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      if (dx < 0 && safeIdx < totalSubs - 1) {
-        onChangeSubIndex(safeIdx + 1);
-      } else if (dx > 0 && safeIdx > 0) {
-        onChangeSubIndex(safeIdx - 1);
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) {
+        if (safeIdx < totalSubs - 1) onChangeSubIndex(safeIdx + 1);
+        else onNextGroup?.();
+      } else if (dx > 0) {
+        if (safeIdx > 0) onChangeSubIndex(safeIdx - 1);
+        else onPrevGroup?.();
       }
     }
   };
